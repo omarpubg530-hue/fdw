@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الجرابيع التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        /* --- CSS Code Starts Here --- */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #4a90e2; --primary-hover-color: #357abd; --secondary-color: #f5f7fa;
+            --background-color: #ffffff; --text-color: #333; --card-bg-color: #ffffff;
+            --border-color: #e0e0e0; --error-color: #e74c3c; --success-color: #2ecc71;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1); --transition-speed: 0.3s;
+        }
+        .dark-mode {
+            --primary-color: #5dadec; --primary-hover-color: #7bbff2; --secondary-color: #1e2a38;
+            --background-color: #121212; --text-color: #f1f1f1; --card-bg-color: #1e1e1e;
+            --border-color: #444; --shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--background-color); color: var(--text-color); transition: background-color var(--transition-speed), color var(--transition-speed); padding-bottom: 60px; /* Space for footer */ }
+        header { background-color: var(--card-bg-color); box-shadow: var(--shadow); padding: 1rem 5%; position: sticky; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        #logoLink { text-decoration: none; } .logo h1 { color: var(--primary-color); font-size: 1.8rem; cursor: pointer; }
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+        .social-icons { display: flex; gap: 1rem; }
+        .social-icon i { font-size: 1.5rem; transition: transform var(--transition-speed); }
+        .social-icon.facebook-icon i { color: #1877F2; } .social-icon.youtube-icon i { color: #FF0000; }
+        .social-icon:hover { animation: shake 0.5s; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+        .theme-switcher i, .user-icon i { font-size: 1.5rem; cursor: pointer; color: var(--text-color); }
+        .theme-switcher i:hover, .user-icon i:hover { color: var(--primary-color); }
+        .page { display: none; justify-content: center; align-items: center; min-height: calc(100vh - 140px); padding: 2rem; animation: fadeIn 0.5s forwards; }
+        .page.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .form-container, .admin-container { background-color: var(--card-bg-color); padding: 2.5rem; border-radius: 15px; box-shadow: var(--shadow); width: 100%; max-width: 450px; }
+        .form-container h2, .admin-container h2 { text-align: center; margin-bottom: 2rem; color: var(--primary-color); font-size: 2rem; }
+        .input-group { margin-bottom: 1.5rem; position: relative; }
+        .input-group input, .input-group select { width: 100%; padding: 1rem 2.5rem 1rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--secondary-color); color: var(--text-color); font-size: 1rem; }
+        .input-group input:focus, .input-group select:focus { outline: none; border-color: var(--primary-color); }
+        .input-icon { position: absolute; top: 50%; right: 15px; transform: translateY(-50%); color: #aaa; }
+        .password-group .toggle-password { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); cursor: pointer; color: #aaa; }
+        .error-message { color: var(--error-color); font-size: 0.8rem; display: block; height: 1rem; margin-top: 0.25rem; }
+        .input-group input.invalid { border-color: var(--error-color); }
+        .btn { width: 100%; padding: 1rem; background-color: var(--primary-color); color: #fff; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: background-color var(--transition-speed); position: relative; }
+        .btn:hover { background-color: var(--primary-hover-color); }
+        .spinner { display: none; width: 20px; height: 20px; border: 3px solid rgba(255, 255, 255, 0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite; position: absolute; top: 50%; left: 50%; margin-top: -10px; margin-left: -10px; }
+        .btn.loading .spinner { display: block; } .btn.loading .btn-text { visibility: hidden; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .form-links { display: flex; justify-content: space-between; margin-top: 1.5rem; }
+        .form-links a { color: var(--primary-color); text-decoration: none; font-size: 0.9rem; }
+        .dashboard-container { width: 100%; max-width: 900px; text-align: center; }
+        .grades-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .grade-card { background: var(--card-bg-color); padding: 2.5rem; border-radius: 15px; box-shadow: var(--shadow); cursor: pointer; transition: transform var(--transition-speed), box-shadow var(--transition-speed); }
+        .grade-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); }
+        .grade-card i { font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem; } .grade-card h3 { font-size: 1.5rem; }
+        .btn-logout { margin-top: 3rem; max-width: 200px; background-color: #e74c3c; } .btn-logout:hover { background-color: #c0392b; }
+        .btn-back { max-width: 200px; margin: 2rem auto 0; background-color: #6c757d; display: flex; align-items: center; justify-content: center; gap: 0.5rem; } .btn-back:hover { background-color: #5a6268; }
+        .profile-container { background-color: var(--card-bg-color); padding: 2.5rem; border-radius: 15px; box-shadow: var(--shadow); width: 100%; max-width: 600px; text-align: center; }
+        .profile-header { margin-bottom: 2rem; }
+        .profile-pic-container { position: relative; width: 150px; height: 150px; margin: 0 auto 1rem; }
+        #profilePicImg { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); }
+        .profile-pic-edit { position: absolute; bottom: 5px; left: 5px; background-color: var(--primary-color); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 1.2rem; }
+        #profileName { font-size: 2.2rem; } .profile-details { text-align: right; margin-bottom: 2rem; }
+        .detail-item { font-size: 1.2rem; padding: 1rem; border-bottom: 1px solid var(--border-color); }
+        .detail-item i { color: var(--primary-color); margin-left: 1rem; }
+        .balance-card { background-color: var(--secondary-color); border-radius: 8px; margin-top: 1rem; border-bottom: none; }
+        .balance-card strong { color: var(--success-color); font-size: 1.4rem; margin-right: 0.5rem; }
+        .third-grade-container { display: flex; flex-wrap: wrap; width: 100%; max-width: 1200px; gap: 2rem; align-items: flex-start; }
+        .teachers-sidebar { background-color: var(--card-bg-color); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); flex: 1 1 250px; min-width: 220px; }
+        .teachers-sidebar h3 { text-align: center; margin-bottom: 1.5rem; color: var(--primary-color); }
+        #teachersList { list-style: none; } #teachersList li { padding: 1rem; font-size: 1.1rem; border-radius: 8px; margin-bottom: 0.5rem; cursor: pointer; transition: background-color var(--transition-speed); }
+        #teachersList li:hover { background-color: var(--primary-color); color: white; }
+        .subjects-content { flex: 3 1 600px; background-color: var(--card-bg-color); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); }
+        .subjects-content h2 { text-align: center; margin-bottom: 2rem; }
+        .subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+        .subject-card { background-color: var(--secondary-color); padding: 1.5rem; border-radius: 10px; text-align: center; cursor: pointer; position: relative; overflow: hidden; transition: transform var(--transition-speed); }
+        .subject-card:hover { transform: translateY(-5px); }
+        .subject-card .lock-icon { position: absolute; top: 10px; left: 10px; font-size: 1.2rem; color: var(--error-color); }
+        .subject-card.unlocked .lock-icon { color: var(--success-color); }
+        .subject-card h4 { font-size: 1.3rem; margin-bottom: 0.5rem; } .subject-card p { font-size: 0.9rem; color: #888; }
+        .subject-card .price { font-size: 1.1rem; font-weight: bold; color: var(--primary-color); margin-top: 1rem; }
+        .lecture-container { width: 100%; max-width: 1100px; text-align: center; }
+        #lectureTitle { margin-bottom: 2rem; font-size: 2rem; }
+        .video-container { position: relative; width: 100%; padding-top: 56.25%; background-color: #000; border-radius: 10px; overflow: hidden; margin-bottom: 2rem; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; animation: fadeIn 0.3s; }
+        .modal-content { background-color: var(--card-bg-color); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); width: 90%; max-width: 500px; }
+        .bonus-modal { text-align: center; } .bonus-modal .fa-gift { font-size: 5rem; color: #f1c40f; margin-bottom: 1rem; }
+        .bonus-amount { font-size: 2.5rem; font-weight: bold; color: var(--success-color); margin: 1rem 0; animation: scaleUp 1s ease-in-out; }
+        @keyframes scaleUp { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .confirm-modal { text-align: center; } #confirmModalTitle { margin-bottom: 1rem; color: var(--primary-color); }
+        .confirm-buttons { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+        #notification-container { position: fixed; bottom: 80px; left: 20px; z-index: 3000; }
+        .notification { padding: 15px 20px; margin-bottom: 10px; border-radius: 8px; color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.2); opacity: 0; transform: translateX(-100%); animation: slideIn 0.5s forwards, slideOut 0.5s 4s forwards; }
+        .notification.success { background-color: var(--success-color); } .notification.error { background-color: var(--error-color); }
+        @keyframes slideIn { to { opacity: 1; transform: translateX(0); } } @keyframes slideOut { to { opacity: 0; transform: translateX(-100%); } }
+        footer { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--card-bg-color); color: var(--text-color); text-align: center; padding: 1rem; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 1000; display: flex; justify-content: space-around; align-items: center; }
+        .footer-whatsapp a { display: inline-flex; align-items: center; padding: 0.5rem 1rem; background-color: #25D366; color: white; border-radius: 25px; text-decoration: none; font-size: 1rem; transition: background-color var(--transition-speed); }
+        .footer-whatsapp a:hover { background-color: #128C7E; } .footer-whatsapp a i { font-size: 1.2rem; margin-left: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="#" id="logoLink"><h1>منصة الجرابيع</h1></a>
+            </div>
+            <div class="nav-links">
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/omar.ashraf.960403" target="_blank" class="social-icon facebook-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.youtube.com/@OmarAshraf7lbsaa" target="_blank" class="social-icon youtube-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="theme-switcher"><i id="theme-toggle" class="fas fa-moon"></i></div>
+                <div id="user-profile-icon-nav" class="user-icon" style="display: none;"><i class="fas fa-user"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="loginPage" class="page active"><div class="form-container"><h2>تسجيل الدخول</h2><form id="loginForm" novalidate><div class="input-group"><i class="input-icon fas fa-envelope"></i><input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required><span class="error-message"></span></div><div class="input-group password-group"><i class="input-icon fas fa-lock"></i><input type="password" id="loginPassword" placeholder="كلمة المرور" required><i class="fas fa-eye-slash toggle-password"></i><span class="error-message"></span></div><button type="submit" class="btn"><span class="btn-text">تسجيل الدخول</span><div class="spinner"></div></button><div class="form-links"><a href="#" id="forgotPasswordLink">نسيت كلمة المرور؟</a><a href="#" id="createAccountLink">إنشاء حساب جديد</a></div></form></div></section>
+        <section id="signupPage" class="page"><div class="form-container"><h2>إنشاء حساب جديد</h2><form id="signupForm" novalidate><div class="input-group"><i class="input-icon fas fa-user"></i><input type="text" id="firstName" placeholder="الاسم الأول" required><span class="error-message"></span></div><div class="input-group"><i class="input-icon fas fa-user"></i><input type="text" id="lastName" placeholder="الاسم الأخير" required><span class="error-message"></span></div><div class="input-group"><i class="input-icon fas fa-phone"></i><input type="tel" id="studentPhone" placeholder="رقم هاتف الطالب" required><span class="error-message"></span></div><div class="input-group"><i class="input-icon fas fa-envelope"></i><input type="email" id="signupEmail" placeholder="البريد الإلكتروني" required><span class="error-message"></span></div><div class="input-group password-group"><i class="input-icon fas fa-lock"></i><input type="password" id="signupPassword" placeholder="كلمة المرور" required><i class="fas fa-eye-slash toggle-password"></i><span class="error-message"></span></div><button type="submit" class="btn"><span class="btn-text">إنشاء الحساب</span><div class="spinner"></div></button><div class="form-links"><a href="#" id="backToLoginLink">لديك حساب بالفعل؟ تسجيل الدخول</a></div></form></div></section>
+        <section id="forgotPasswordPage" class="page"><div class="form-container"><h2>استعادة كلمة المرور</h2><form id="forgotPasswordForm" novalidate><div class="input-group"><i class="input-icon fas fa-envelope"></i><input type="email" id="resetEmail" placeholder="البريد الإلكتروني المسجل" required><span class="error-message"></span></div><div class="input-group password-group"><i class="input-icon fas fa-lock"></i><input type="password" id="newPassword" placeholder="كلمة المرور الجديدة" required><i class="fas fa-eye-slash toggle-password"></i><span class="error-message"></span></div><div class="input-group password-group"><i class="input-icon fas fa-lock"></i><input type="password" id="confirmNewPassword" placeholder="تأكيد كلمة المرور الجديدة" required><i class="fas fa-eye-slash toggle-password"></i><span class="error-message"></span></div><button type="submit" class="btn"><span class="btn-text">تغيير كلمة المرور</span><div class="spinner"></div></button><div class="form-links"><a href="#" id="backToLoginFromForgotLink">العودة لتسجيل الدخول</a></div></form></div></section>
+        <section id="dashboardPage" class="page"><div class="dashboard-container"><h2>المراحل الدراسية</h2><div class="grades-container"><div class="grade-card" data-grade="1"><i class="fas fa-book-open"></i><h3>الصف الأول الثانوي</h3></div><div class="grade-card" data-grade="2"><i class="fas fa-graduation-cap"></i><h3>الصف الثاني الثانوي</h3></div><div class="grade-card" data-grade="3"><i class="fas fa-award"></i><h3>الصف الثالث الثانوي</h3></div></div><button id="logoutButton" class="btn btn-logout">تسجيل الخروج</button></div></section>
+        <section id="adminPage" class="page"><div class="admin-container"><h2>لوحة تحكم المسؤول</h2><form id="adminForm" novalidate><div class="input-group"><i class="input-icon fas fa-user-graduate"></i><input type="email" id="adminStudentEmail" placeholder="بريد الطالب الإلكتروني" required><span class="error-message"></span></div><div class="input-group"><i class="input-icon fas fa-money-bill-wave"></i><input type="number" id="adminTransferAmount" placeholder="المبلغ المراد تحويله" required min="1"><span class="error-message"></span></div><button type="submit" class="btn"><span class="btn-text">تحويل الرصيد</span><div class="spinner"></div></button></form><button id="adminLogoutButton" class="btn btn-logout" style="margin-top: 1rem;">تسجيل الخروج</button></div></section>
+        <section id="profilePage" class="page"><div class="profile-container"><div class="profile-header"><div class="profile-pic-container"><img src="https://via.placeholder.com/150" alt="صورة الملف الشخصي" id="profilePicImg"><label for="profilePicInput" class="profile-pic-edit"><i class="fas fa-camera"></i></label><input type="file" id="profilePicInput" accept="image/*" style="display: none;"></div><h2 id="profileName"></h2></div><div class="profile-details"><div class="detail-item"><i class="fas fa-envelope"></i> <span id="profileEmail"></span></div><div class="detail-item"><i class="fas fa-phone"></i> <span id="profilePhone"></span></div><div class="detail-item balance-card"><i class="fas fa-wallet"></i> <span>الرصيد:</span> <strong id="profileBalance"></strong></div></div><button class="btn btn-back"><i class="fas fa-arrow-right"></i> العودة للخلف</button></div></section>
+        <section id="thirdGradePage" class="page"><div class="third-grade-container"><aside class="teachers-sidebar"><h3>المدرسون</h3><ul id="teachersList"></ul></aside><main class="subjects-content"><h2>مواد الصف الثالث الثانوي</h2><div id="subjectsGrid" class="subjects-grid"></div><button class="btn btn-back" style="margin-top: 1rem;"><i class="fas fa-arrow-right"></i> العودة للخلف</button></main></div></section>
+        <section id="lecturePage" class="page"><div class="lecture-container"><h2 id="lectureTitle"></h2><div class="video-container" id="videoPlayerContainer"></div><button class="btn btn-back"><i class="fas fa-arrow-right"></i> العودة للمواد</button></div></section>
+    </main>
+    
+    <footer>
+        <div class="copyright">
+            &copy; 2024 منصة الجرابيع. جميع الحقوق محفوظة.
+        </div>
+        <div class="footer-whatsapp">
+            <a href="https://wa.me/201274550579" target="_blank">
+                <span>للدعم والاستفسار</span><i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </footer>
+
+    <div id="welcomeBonusModal" class="modal"><div class="modal-content bonus-modal"><i class="fas fa-gift"></i><h2>مبارك!</h2><p>لقد حصلت على هدية تسجيل بقيمة</p><div class="bonus-amount">500 جنيه مصري</div><button id="closeBonusModal" class="btn">ابدأ التعلم!</button></div></div>
+    <div id="purchaseConfirmationModal" class="modal"><div class="modal-content confirm-modal"><h3 id="confirmModalTitle"></h3><p>هل أنت متأكد أنك تريد شراء هذه المحاضرة؟</p><div class="confirm-buttons"><button id="confirmPurchaseBtn" class="btn">تأكيد الشراء</button><button id="cancelPurchaseBtn" class="btn btn-logout">إلغاء</button></div></div></div>
+    <div id="notification-container"></div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lectures = {
+                'lec_chem_khaled': { id: 'lec_chem_khaled', subject: 'الكيمياء', teacher: 'خالد صقر', title: 'المحاضرة التأسيسية في الكيمياء', price: 250, videoEmbed: 'https://www.youtube.com/embed/ZxSLUTfXFCM' },
+                'lec_arabic_salah': { id: 'lec_arabic_salah', subject: 'اللغة العربية', teacher: 'محمد صلاح', title: 'المحاضرة التأسيسية في النحو', price: 250, videoEmbed: 'https://www.youtube.com/embed/nNh_Jq7mPbM' },
+                'lec_eng_abdelhamid': { id: 'lec_eng_abdelhamid', subject: 'اللغة الإنجليزية', teacher: 'عبدالحميد حامد', title: 'الكورس التأسيسي في اللغة الإنجليزية', price: 250, videoEmbed: 'https://www.youtube.com/embed/FMMn4jrxQds' },
+                'lec_bio_johnny': { id: 'lec_bio_johnny', subject: 'أحياء', teacher: 'مستر جوني', title: 'فوائد صحية', price: 0, externalLink: 'https://health.clevelandclinic.org/benefits-of-sex' }
+            };
+            const teachers = [...new Set(Object.values(lectures).map(l => l.teacher))];
+            const ADMIN_EMAIL = 'admin@platform.com';
+
+            const userProfileIconNav = document.getElementById('user-profile-icon-nav');
+            const allPages = document.querySelectorAll('.page');
+            const allForms = document.querySelectorAll('form');
+
+            const showPage = (pageId) => { allPages.forEach(p => p.classList.remove('active')); document.getElementById(pageId)?.classList.add('active'); };
+            const showNotification = (message, type = 'success') => {
+                const container = document.getElementById('notification-container');
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                container.appendChild(notification);
+                setTimeout(() => notification.remove(), 4500);
+            };
+            const toggleButtonLoading = (button, isLoading) => { if(button) { button.disabled = isLoading; button.classList.toggle('loading', isLoading); } };
+            const getCurrentUser = () => { const email = localStorage.getItem('loggedInUserEmail'); return email ? JSON.parse(localStorage.getItem(email)) : null; };
+            const updateUser = (userData) => { if (userData && userData.email) localStorage.setItem(userData.email, JSON.stringify(userData)); };
+
+            document.getElementById('createAccountLink').addEventListener('click', (e) => { e.preventDefault(); showPage('signupPage'); });
+            document.getElementById('backToLoginLink').addEventListener('click', (e) => { e.preventDefault(); showPage('loginPage'); });
+            document.getElementById('forgotPasswordLink').addEventListener('click', (e) => { e.preventDefault(); showPage('forgotPasswordPage'); });
+            document.getElementById('backToLoginFromForgotLink').addEventListener('click', (e) => { e.preventDefault(); showPage('loginPage'); });
+            document.getElementById('logoutButton').addEventListener('click', logout);
+            document.getElementById('adminLogoutButton').addEventListener('click', logout);
+            userProfileIconNav.addEventListener('click', () => {
+                const user = getCurrentUser();
+                if (!user) return;
+                if (user.email === ADMIN_EMAIL) { showPage('adminPage'); }
+                else if (populateProfilePage()) { showPage('profilePage'); }
+            });
+            document.getElementById('logoLink').addEventListener('click', (e) => {
+                e.preventDefault();
+                const user = getCurrentUser();
+                if (!user) { showPage('loginPage'); return; }
+                if (user.email === ADMIN_EMAIL) { showPage('adminPage'); }
+                else { showPage('dashboardPage'); }
+            });
+            document.querySelectorAll('.btn-back').forEach(btn => btn.addEventListener('click', () => history.back()));
+            document.getElementById('profilePicInput').addEventListener('change', handleProfilePicChange);
+            document.getElementById('closeBonusModal').addEventListener('click', () => document.getElementById('welcomeBonusModal').style.display = 'none');
+            document.getElementById('cancelPurchaseBtn').addEventListener('click', () => document.getElementById('purchaseConfirmationModal').style.display = 'none');
+            document.getElementById('theme-toggle').addEventListener('click', () => { document.body.classList.toggle('dark-mode'); document.getElementById('theme-toggle').classList.toggle('fa-moon'); document.getElementById('theme-toggle').classList.toggle('fa-sun'); });
+            document.querySelectorAll('.toggle-password').forEach(icon => { icon.addEventListener('click', () => { const input = icon.closest('.password-group').querySelector('input'); input.type = input.type === 'password' ? 'text' : 'password'; icon.classList.toggle('fa-eye-slash'); icon.classList.toggle('fa-eye'); }); });
+
+            document.querySelectorAll('.grade-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const grade = card.dataset.grade;
+                    if (grade === '1' || grade === '2') { showNotification('لم تتوفر محاضرات بعد لهذا الصف.', 'error'); } 
+                    else if (grade === '3' && populateThirdGradePage()) { showPage('thirdGradePage'); }
+                });
+            });
+
+            const setError = (input, msg) => { input.classList.add('invalid'); input.nextElementSibling.textContent = msg; };
+            const clearError = (input) => { input.classList.remove('invalid'); input.nextElementSibling.textContent = ''; };
+            const validateEmail = (input) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim()) ? (clearError(input), true) : (setError(input, 'صيغة البريد غير صحيحة.'), false);
+            const validatePhone = (input) => /^01[0-2,5]\d{8}$/.test(input.value.trim()) ? (clearError(input), true) : (setError(input, 'يجب أن يكون 11 رقماً ويبدأ بـ 01.'), false);
+            const validateRequired = (input) => input.value.trim() !== '' ? (clearError(input), true) : (setError(input, 'هذا الحقل مطلوب.'), false);
+            const validatePasswordMatch = (p1, p2) => p1.value === p2.value ? (clearError(p2), true) : (setError(p2, 'كلمتا المرور غير متطابقتين.'), false);
+
+            allForms.forEach(form => {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const button = form.querySelector('button[type="submit"]');
+                    toggleButtonLoading(button, true);
+                    setTimeout(() => {
+                        try {
+                            if (form.id === 'signupForm') handleSignup(form);
+                            else if (form.id === 'loginForm') handleLogin(form);
+                            else if (form.id === 'forgotPasswordForm') handleForgotPassword(form);
+                            else if (form.id === 'adminForm') handleCreditTransfer(form);
+                        } finally { toggleButtonLoading(button, false); }
+                    }, 1000);
+                });
+            });
+            
+            function handleSignup(form) {
+                const elements = form.elements;
+                if (![ validateRequired(elements.firstName), validateRequired(elements.lastName), validatePhone(elements.studentPhone), validateEmail(elements.signupEmail), validateRequired(elements.signupPassword) ].every(Boolean)) return;
+                const user = {
+                    firstName: elements.firstName.value, lastName: elements.lastName.value, studentPhone: elements.studentPhone.value,
+                    email: elements.signupEmail.value.toLowerCase(), password: elements.signupPassword.value,
+                    balance: 500, isNewUser: true, purchasedLectures: [], profilePic: ''
+                };
+                if (localStorage.getItem(user.email)) { showNotification('هذا البريد مسجل بالفعل.', 'error'); return; }
+                updateUser(user);
+                showNotification('تم إنشاء الحساب بنجاح!');
+                loginUser(user.email, user.password);
+            }
+            function handleLogin(form) {
+                const elements = form.elements;
+                if (!validateEmail(elements.loginEmail) || !validateRequired(elements.loginPassword)) return;
+                if (!loginUser(elements.loginEmail.value.toLowerCase(), elements.loginPassword.value)) { showNotification('البريد أو كلمة المرور غير صحيحة.', 'error'); }
+            }
+            function handleForgotPassword(form) {
+                const elements = form.elements;
+                if(![ validateEmail(elements.resetEmail), validateRequired(elements.newPassword), validatePasswordMatch(elements.newPassword, elements.confirmNewPassword) ].every(Boolean)) return;
+                const email = elements.resetEmail.value.toLowerCase();
+                const user = JSON.parse(localStorage.getItem(email));
+                if (user) { user.password = elements.newPassword.value; updateUser(user); showNotification('تم تغيير كلمة المرور.'); showPage('loginPage'); } 
+                else { showNotification('هذا البريد غير مسجل.', 'error'); }
+            }
+            function handleCreditTransfer(form) {
+                const elements = form.elements;
+                const studentEmail = elements.adminStudentEmail.value.toLowerCase();
+                const amount = parseFloat(elements.adminTransferAmount.value);
+                if (!validateEmail(elements.adminStudentEmail) || !validateRequired(elements.adminTransferAmount) || isNaN(amount) || amount <= 0) {
+                    showNotification('يرجى إدخال بيانات صحيحة.', 'error'); return;
+                }
+                const studentUser = JSON.parse(localStorage.getItem(studentEmail));
+                if (!studentUser) { showNotification('الطالب غير موجود.', 'error'); return; }
+                studentUser.balance += amount;
+                updateUser(studentUser);
+                showNotification(`تم تحويل ${amount} جنيه إلى ${studentEmail} بنجاح.`);
+                form.reset();
+            }
+
+            function loginUser(email, password) {
+                const user = JSON.parse(localStorage.getItem(email));
+                if (user && user.password === password) {
+                    localStorage.setItem('loggedInUserEmail', user.email);
+                    if (user.email === ADMIN_EMAIL) {
+                        userProfileIconNav.innerHTML = '<i class="fas fa-user-shield"></i>';
+                        showPage('adminPage');
+                    } else {
+                        userProfileIconNav.innerHTML = '<i class="fas fa-user"></i>';
+                        if (user.isNewUser) {
+                            document.getElementById('welcomeBonusModal').style.display = 'flex';
+                            user.isNewUser = false;
+                            updateUser(user);
+                        }
+                        showPage('dashboardPage');
+                    }
+                    userProfileIconNav.style.display = 'block';
+                    return true;
+                }
+                return false;
+            }
+            function logout() {
+                localStorage.removeItem('loggedInUserEmail');
+                userProfileIconNav.style.display = 'none';
+                userProfileIconNav.innerHTML = '<i class="fas fa-user"></i>';
+                showPage('loginPage');
+            }
+
+            function populateProfilePage() {
+                const user = getCurrentUser();
+                if (!user) { logout(); return false; }
+                document.getElementById('profileName').textContent = `${user.firstName} ${user.lastName}`;
+                document.getElementById('profileEmail').textContent = user.email;
+                document.getElementById('profilePhone').textContent = user.studentPhone;
+                document.getElementById('profileBalance').textContent = `${user.balance.toFixed(2)} جنيه`;
+                document.getElementById('profilePicImg').src = user.profilePic || 'https://via.placeholder.com/150';
+                return true;
+            }
+            function handleProfilePicChange(event) {
+                const file = event.target.files[0]; if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (e) => { const user = getCurrentUser(); user.profilePic = e.target.result; updateUser(user); document.getElementById('profilePicImg').src = e.target.result; showNotification('تم تحديث الصورة.'); };
+                reader.readAsDataURL(file);
+            }
+
+            function populateThirdGradePage() {
+                const user = getCurrentUser();
+                if (!user) { logout(); return false; }
+                const teachersList = document.getElementById('teachersList');
+                const subjectsGrid = document.getElementById('subjectsGrid');
+                teachersList.innerHTML = ''; subjectsGrid.innerHTML = '';
+                teachers.forEach(teacher => { const li = document.createElement('li'); li.textContent = teacher; li.addEventListener('click', () => handleLectureClick(Object.values(lectures).find(l => l.teacher === teacher).id)); teachersList.appendChild(li); });
+                Object.values(lectures).forEach(lec => {
+                    const isUnlocked = user.purchasedLectures.includes(lec.id) || lec.price === 0;
+                    const card = document.createElement('div');
+                    card.className = `subject-card ${isUnlocked ? 'unlocked' : ''}`;
+                    card.innerHTML = `<i class="fas ${isUnlocked ? 'fa-lock-open' : 'fa-lock'} lock-icon"></i><h4>${lec.subject}</h4><p>${lec.teacher}</p>${!isUnlocked ? `<div class="price">${lec.price} جنيه</div>` : '<div class="price">تم الشراء</div>'}`;
+                    card.addEventListener('click', () => handleLectureClick(lec.id));
+                    subjectsGrid.appendChild(card);
+                });
+                return true;
+            }
+
+            function handleLectureClick(lectureId) {
+                const user = getCurrentUser();
+                const lecture = lectures[lectureId];
+                if (lecture.externalLink) { window.open(lecture.externalLink, '_blank'); return; }
+                if (user.purchasedLectures.includes(lecture.id) || lecture.price === 0) { playLecture(lecture); } 
+                else { showPurchaseConfirmation(lecture); }
+            }
+            function showPurchaseConfirmation(lecture) {
+                const modal = document.getElementById('purchaseConfirmationModal');
+                document.getElementById('confirmModalTitle').textContent = `شراء: ${lecture.title}`;
+                modal.style.display = 'flex';
+                document.getElementById('confirmPurchaseBtn').onclick = () => {
+                    const user = getCurrentUser();
+                    if (user.balance >= lecture.price) {
+                        user.balance -= lecture.price;
+                        user.purchasedLectures.push(lecture.id);
+                        updateUser(user);
+                        showNotification('تم الشراء بنجاح!');
+                        modal.style.display = 'none';
+                        populateThirdGradePage();
+                        playLecture(lecture);
+                    } else { showNotification('رصيدك غير كافٍ.', 'error'); modal.style.display = 'none'; }
+                };
+            }
+            function playLecture(lecture) {
+                document.getElementById('lectureTitle').textContent = lecture.title;
+                document.getElementById('videoPlayerContainer').innerHTML = `<iframe src="${lecture.videoEmbed}" title="${lecture.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+                showPage('lecturePage');
+            }
+
+            function initialize() {
+                const user = getCurrentUser();
+                if (user) {
+                    userProfileIconNav.style.display = 'block';
+                    if (user.email === ADMIN_EMAIL) {
+                        userProfileIconNav.innerHTML = '<i class="fas fa-user-shield"></i>';
+                        showPage('adminPage');
+                    } else {
+                        showPage('dashboardPage');
+                    }
+                } else { showPage('loginPage'); }
+            }
+            initialize();
+        });
+    </script>
+</body>
+</html>
